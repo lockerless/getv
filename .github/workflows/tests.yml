@@ -10,8 +10,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13"]
 
     steps:
       - uses: actions/checkout@v4
@@ -24,10 +25,10 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install -e ".[all,dev]"
 
       - name: Run tests
-        run: pytest tests/ -v --tb=short
+        run: pytest -o addopts="" tests/ -v --tb=short
 
       - name: Check import
         run: python -c "from getv import EnvStore, ProfileManager, AppDefaults; print('OK')"

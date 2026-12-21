@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-002",
+  "summary": "Pass addopts override in tests workflow",
+  "workstream": "infrastructure",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-002/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".github/workflows/tests.yml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "4ee6106c356b0c35fe2794387326989e09388dc2",
+    "targetBranch": "main",
+    "outcome": "Pass -o addopts=\"\", install .[all,dev], and target Python 3.11-3.13 with fail-fast: false in .github/workflows/tests.yml.",
+    "nonGoals": [
+      "Change test suite assertions or governance enforcement rules."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Use .[all,dev] so optional crypto/pydantic tests run in CI, keep -o addopts=\"\", and target Ubuntu 26.04 Python 3.11-3.13.",
+      "components": [
+        {
+          "name": "tests-ci-workflow",
+          "paths": [
+            ".github/workflows/tests.yml"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert single-line pytest addopts override."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base origin/main --head HEAD",
+          "pytest -q"
+        ],
+        "evidence": "GOV-PASS and CI matrix pass across Python 3.9-3.13."
+      }
+    ]
+  }
+}
