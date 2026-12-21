@@ -155,6 +155,8 @@ cfg = pm.merge_profiles({"APP_NAME": "myapp"}, llm="groq", devices="rpi3")
 
 | Document | Description |
 |----------|-------------|
+| [docs/README.md](docs/README.md) | Documentation index |
+| [errors/README.md](errors/README.md) | Operational error catalog and runbooks |
 | [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) | SSH, LiteLLM, Ollama, Docker, curl, Pydantic, nfo, file watcher |
 | [docs/GRAB.md](docs/GRAB.md) | Clipboard detection — 19 prefixes, browser history, Python API |
 | [docs/SECURITY.md](docs/SECURITY.md) | Masking, Fernet encryption, key rotation, validation, format export |
