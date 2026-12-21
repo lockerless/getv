@@ -24,7 +24,7 @@
   "delivery": {
     "acceptedBaseSha": "4ee6106c356b0c35fe2794387326989e09388dc2",
     "targetBranch": "main",
-    "outcome": "Pass -o addopts=\"\" and update Ubuntu 26.04 Python matrix to [\"3.11\", \"3.12\", \"3.13\"] with fail-fast: false in .github/workflows/tests.yml.",
+    "outcome": "Pass -o addopts=\"\", install .[all,dev], and target Python 3.11-3.13 with fail-fast: false in .github/workflows/tests.yml.",
     "nonGoals": [
       "Change test suite assertions or governance enforcement rules."
     ],
@@ -38,7 +38,7 @@
     },
     "architecture": {
       "status": "accepted",
-      "decision": "Keep -o addopts=\"\" and drop EOL Python 3.9/3.10 from .github/workflows/tests.yml matrix on Ubuntu 26.04.",
+      "decision": "Use .[all,dev] so optional crypto/pydantic tests run in CI, keep -o addopts=\"\", and target Ubuntu 26.04 Python 3.11-3.13.",
       "components": [
         {
           "name": "tests-ci-workflow",
