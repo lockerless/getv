@@ -24,7 +24,7 @@
   "delivery": {
     "acceptedBaseSha": "4ee6106c356b0c35fe2794387326989e09388dc2",
     "targetBranch": "main",
-    "outcome": "Run unit tests with -o addopts=\"\" in .github/workflows/tests.yml so Python 3.9-3.13 matrix runs product tests while governance / enforce checks governance.",
+    "outcome": "Pass -o addopts=\"\" and update Ubuntu 26.04 Python matrix to [\"3.11\", \"3.12\", \"3.13\"] with fail-fast: false in .github/workflows/tests.yml.",
     "nonGoals": [
       "Change test suite assertions or governance enforcement rules."
     ],
@@ -38,7 +38,7 @@
     },
     "architecture": {
       "status": "accepted",
-      "decision": "Add -o addopts=\"\" to pytest invocation in .github/workflows/tests.yml.",
+      "decision": "Keep -o addopts=\"\" and drop EOL Python 3.9/3.10 from .github/workflows/tests.yml matrix on Ubuntu 26.04.",
       "components": [
         {
           "name": "tests-ci-workflow",
