@@ -1,0 +1,5 @@
+integrations:
+  github:
+    repo: lockerless/getv
+    sync:
+      enqueue_on_done: true

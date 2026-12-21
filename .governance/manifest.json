@@ -48,6 +48,7 @@
     "workstreams": {
       "application": {
         "ownedPaths": [
+          "getv/**",
           "src/**",
           "app/**",
           "lib/**",

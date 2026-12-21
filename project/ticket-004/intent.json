@@ -1,0 +1,99 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-004",
+  "summary": "Add errors catalog, planfile binding, README links, and getv workstream ownership",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-004/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/manifest.json",
+    ".planfile/getv.planfile.yaml",
+    "README.md",
+    "errors/README.md",
+    "errors/catalog.v1.json",
+    "errors/runbooks/GETV-CRYPTO-DEPENDENCY-MISSING.md",
+    "errors/runbooks/GETV-ENCRYPTION-KEY-INVALID.md",
+    "errors/runbooks/GETV-PROFILE-NOT-FOUND.md",
+    "errors/runbooks/GETV-PROFILE-VALIDATION-FAILED.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "95d9c64891fd2ed3254a0b9858f7bcae54d88cf4",
+    "targetBranch": "main",
+    "outcome": "Add wellmanifest/logs S3 error catalog (4 GETV runbooks), Planfile GitHub binding (.planfile/getv.planfile.yaml), README documentation/error links, and getv/** application workstream ownership.",
+    "nonGoals": [
+      "Modify runtime package code under getv/ or release artifacts."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxAffectedComponents": 3,
+      "maxImplementationFiles": 9,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add logs S3 catalog/runbooks, Planfile GitHub integration binding, README links, and getv/** workstream ownership.",
+      "components": [
+        {
+          "name": "logs-catalog",
+          "paths": [
+            "errors/README.md",
+            "errors/catalog.v1.json",
+            "errors/runbooks/GETV-CRYPTO-DEPENDENCY-MISSING.md",
+            "errors/runbooks/GETV-ENCRYPTION-KEY-INVALID.md",
+            "errors/runbooks/GETV-PROFILE-NOT-FOUND.md",
+            "errors/runbooks/GETV-PROFILE-VALIDATION-FAILED.md"
+          ]
+        },
+        {
+          "name": "planfile-sync-binding",
+          "paths": [
+            ".planfile/getv.planfile.yaml"
+          ]
+        },
+        {
+          "name": "readme-and-workstream",
+          "paths": [
+            "README.md",
+            ".governance/manifest.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert PR #4 commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base origin/main --head HEAD",
+          "pytest -q",
+          "wellman check"
+        ],
+        "evidence": "GOV-PASS, 190 pytest pass, logs_check valid=true, wellman check 0 errors."
+      }
+    ]
+  }
+}
