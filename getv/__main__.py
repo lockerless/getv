@@ -14,6 +14,7 @@ try:
 except ImportError:
     import click as clickmd
 
+from getv import __version__
 from getv.store import EnvStore
 from getv.profile import ProfileManager
 from getv.security import mask_value, is_sensitive_key, mask_dict
@@ -34,7 +35,7 @@ def _default_manager() -> ProfileManager:
 
 
 @clickmd.group(invoke_without_command=True)
-@clickmd.version_option("0.1.0", prog_name="getv")
+@clickmd.version_option(__version__, prog_name="getv")
 @clickmd.option("--home", "home_dir", default=None, envvar="GETV_HOME",
                 help="Base directory for profiles (default: ~/.getv)")
 @clickmd.pass_context

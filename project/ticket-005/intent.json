@@ -1,0 +1,76 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-005",
+  "summary": "Use package __version__ in getv CLI --version",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-005/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "getv/__main__.py",
+    "tests/test_cli_version.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1f1beaeb4f68284eb9d04d7cabb8cb38bd050233",
+    "targetBranch": "main",
+    "outcome": "Replace hardcoded CLI --version '0.1.0' in getv/__main__.py with package __version__ and add regression test.",
+    "nonGoals": [
+      "Bump package version or alter CLI subcommands."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Import __version__ from getv in getv/__main__.py and pass it to @clickmd.version_option.",
+      "components": [
+        {
+          "name": "cli-entrypoint",
+          "paths": [
+            "getv/__main__.py",
+            "tests/test_cli_version.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert PR #5 commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base origin/main --head HEAD",
+          "pytest -q",
+          "python3 -m getv --version",
+          "wellman check"
+        ],
+        "evidence": "GOV-PASS, 191 pytest pass, python3 -m getv --version matches 0.2.10, wellman check 0 errors."
+      }
+    ]
+  }
+}
